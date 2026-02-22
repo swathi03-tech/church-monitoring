@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grace Church — Devotional</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="app.js" defer></script>
+
+</head>
+<style>/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, rgba(106, 13, 173, 0.9), rgba(216, 180, 226, 0.9)),
+              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+  color: #2C003E;
+  text-align: center;
+  min-height: 100vh;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #4B0082, #6A0DAD);
+  padding: 25px;
+  font-size: 36px;
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  color: #FFD700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  animation: slideDown 1.2s ease;
+}
+
+/* Navigation */
+nav {
+  margin: 20px 0;
+}
+
+nav a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #FFD700;
+}
+
+/* Section */
+section {
+  padding: 60px 20px;
+  animation: fadeUp 1.5s ease-in-out;
+}
+
+h2 {
+  color: #4B0082;
+  font-size: 30px;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.2);
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  color: #2C003E;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 750px;
+  margin: 0 auto 30px;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #8E44AD, #6A0DAD);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #6A0DAD, #4B0082);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* Footer */
+footer {
+  background: #4B0082;
+  padding: 20px;
+  color: #FFD700;
+  font-size: 15px;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700; }
+  to { text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700; }
+}
+</style>
+<body>
+  <div class="bg-overlay"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">✝</div>
+      <div class="brand-text">
+        <h1>Advent Christain Church</h1>
+        <span class="tagline">Worship • Fellowship • Service</span>
+      </div>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="events">Events</button>
+      <button class="nav-link" data-page="offerings">Offerings</button>
+      <button class="nav-link" data-page="special">Special Days</button>
+      <button class="nav-link" data-page="about">About</button>
+      <button class="nav-link" data-page="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="card hero">
+        <h2>Daily Bible Verse</h2>
+        <blockquote id="dailyVerse">
+          <span class="verse-text">Loading verse…</span>
+          <span class="verse-ref"></span>
+        </blockquote>
+        <div class="actions">
+          <button id="newVerseBtn" class="btn">New Verse</button>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Notices</h3>
+          <ul id="noticeList" class="list"></ul>
+          <div class="row gap">
+            <input type="text" id="noticeInput" placeholder="Add a notice"/>
+            <button id="addNoticeBtn" class="btn small">Add</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quick Links</h3>
+          <div class="pills">
+            <button class="pill" data-page="events">Upcoming Events</button>
+            <button class="pill" data-page="offerings">Offerings</button>
+            <button class="pill" data-page="special">Birthdays & Wishes</button>
+            <button class="pill" data-page="contact">Contact & Queries</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="page">
+      <div class="card">
+        <h2>Upcoming Events</h2>
+        <div id="eventList" class="list-cards"></div>
+
+        <details class="mt">
+          <summary class="summary">Add Event</summary>
+          <div class="row gap mt">
+            <input type="text" id="evName" placeholder="Event name (e.g., Youth Service)"/>
+            <input type="datetime-local" id="evDate"/>
+            <input type="text" id="evLocation" placeholder="Location (e.g., Main Hall)"/>
+          </div>
+          <div class="row gap mt">
+            <button id="addEventBtn" class="btn">Add Event</button>
+            <button id="clearPastEventsBtn" class="btn ghost">Clear Past</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Recurring Services</h3>
+        <div class="list-cards slim" id="recurringList"></div>
+      </div>
+    </section>
+
+    <!-- OFFERINGS -->
+    <section id="offerings" class="page">
+      <div class="card">
+        <h2>Offerings Management</h2>
+        <div class="row gap wrap">
+          <input type="text" id="memName" placeholder="Member name"/>
+          <input type="number" id="memAmount" placeholder="Amount" min="0" step="1"/>
+          <select id="memCategory">
+            <option value="Tithe">Tithe</option>
+            <option value="Thanksgiving">Thanksgiving</option>
+            <option value="Missions">Missions</option>
+            <option value="Building Fund">Building Fund</option>
+            <option value="General">General</option>
+          </select>
+          <button id="addOfferingBtn" class="btn">Add</button>
+        </div>
+        <div class="row space mt">
+          <div>Total Records: <strong id="offerCount">0</strong></div>
+          <div>Total Amount: <strong id="offerTotal">₹0</strong></div>
+        </div>
+        <div class="table-wrap mt">
+          <table id="offerTable">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Category</th><th>Amount</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="row gap mt">
+          <button id="exportCsvBtn" class="btn ghost">Export CSV</button>
+          <label class="file-btn btn ghost">
+            Import CSV
+            <input type="file" id="importCsvInput" accept=".csv"/>
+          </label>
+          <button id="clearOfferingsBtn" class="btn danger">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL DAYS -->
+    <section id="special" class="page">
+      <div class="card">
+        <h2>Birthdays, Anniversaries & Condolences</h2>
+        <div class="grid two">
+          <div>
+            <h3>Members</h3>
+            <div id="memberList" class="list-cards"></div>
+            <details class="mt">
+              <summary class="summary">Add Member</summary>
+              <div class="row gap mt wrap">
+                <input type="text" id="mName" placeholder="Name"/>
+                <input type="date" id="mBirthday" placeholder="Birthday"/>
+                <input type="text" id="mPhone" placeholder="Phone (optional)"/>
+                <button id="addMemberBtn" class="btn">Add Member</button>
+              </div>
+            </details>
+          </div>
+          <div>
+            <h3>Wishes & Messages</h3>
+            <div id="chatBox" class="chat-box"></div>
+            <div class="row gap mt">
+              <input type="text" id="chatText" placeholder="Write a wish/condolence…"/>
+              <button id="sendChatBtn" class="btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="card">
+        <header>
+    <h1>Advent Christian Church</h1>
+    <p>“Proclaiming Christ’s love, living in His light, and preparing for His glorious return.”</p>
+</header>
+
+        <h2>About Our Church</h2>
+        <p>
+          We are a community centered on Jesus Christ, committed to worship, fellowship, and service.
+          Our mission is to love God and love people, serving our city with compassion.
+        </p>
+       
+
+<!-- About Content -->
+<section>
+    <h2>Overview</h2>
+    <p>
+        The Advent Christian Church is a global fellowship of believers deeply committed to the teachings of Jesus Christ,  
+        anchored in the blessed hope of His soon return. Founded in the mid-19th century, our roots trace back to a revival movement  
+        that sought to awaken the church to live faithfully in light of the Second Coming.
+    </p>
+    <p>
+        We are a welcoming community where faith is nurtured, worship is heartfelt, and service to others is a joyful calling.  
+        In every gathering, we seek the presence of God, knowing that our ultimate hope lies in Christ alone.
+    </p>
+
+    <h2>Our Beliefs</h2>
+    <div class="highlight">
+        <ul>
+            <li><strong>The Second Coming:</strong> Christ will return personally, visibly, and soon to gather His people.</li>
+            <li><strong>The Bible:</strong> The inspired Word of God, our foundation for faith and daily life.</li>
+            <li><strong>Salvation:</strong> A free gift by God’s grace, received through faith in Jesus Christ.</li>
+            <li><strong>Holy Living:</strong> We strive to reflect Christ’s love in every thought, word, and action.</li>
+            <li><strong>Mission:</strong> Sharing the Gospel to all nations until Christ comes again.</li>
+        </ul>
+    </div>
+
+    <h2>Ministries & Service</h2>
+    <p>
+        The Advent Christian Church believes that the church is most alive when it is serving others. Our ministries  
+        include feeding the hungry, supporting missions, mentoring youth, hosting Bible studies, and providing care  
+        for those in need. We see every act of kindness as a testimony to God’s love.
+    </p>
+
+    <h2>Worship Experience</h2>
+    <p>
+        Our worship services are a blend of joyful praise, reverent prayer, and life-changing preaching.  
+        Whether through traditional hymns or contemporary songs, we lift our voices to glorify God,  
+        inviting His Spirit to move among us.
+    </p>
+
+    <h2>Invitation</h2>
+    <p>
+        We warmly invite you to be part of our church family. Whether you are exploring faith, returning to it,  
+        or seeking a place to serve and grow, the Advent Christian Church opens its doors and hearts to you.  
+        Together, let us prepare for the day when Christ will make all things new.
+    </p>
+
+        <div class="grid two mt">
+          <div class="stat">
+            <span class="stat-num" id="statMembers">0</span>
+            <span class="stat-label">Registered Members</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statEvents">0</span>
+            <span class="stat-label">Upcoming Events</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <div class="card">
+        <h2>Official Contacts</h2>
+        <div id="contactList" class="list-cards"></div>
+        <details class="mt">
+          <summary class="summary">Add Contact</summary>
+          <div class="row gap mt wrap">
+            <input type="text" id="cName" placeholder="Name"/>
+            <input type="text" id="cRole" placeholder="Role (e.g., Pastor)"/>
+            <input type="tel" id="cPhone" placeholder="Phone"/>
+            <button id="addContactBtn" class="btn">Add</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Send a Query</h3>
+        <div class="row gap wrap">
+          <input type="text" id="qName" placeholder="Your Name"/>
+          <input type="email" id="qEmail" placeholder="Your Email"/>
+        </div>
+        <textarea id="qMessage" rows="3" placeholder="Your message…"></textarea>
+        <div class="row gap mt">
+          <button id="sendQueryBtn" class="btn">Submit Query</button>
+          <button id="clearQueriesBtn" class="btn ghost">Clear Queries</button>
+        </div>
+        <div class="table-wrap mt">
+          <table id="queryTable">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Grace Church • “Let all that you do be done in love.” — 1 Cor 16:14</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
